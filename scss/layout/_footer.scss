@@ -1,0 +1,81 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.site-footer {
+    padding: 0 0 $space-6;
+    background-color: var(--surface-color);
+
+    &__inner {
+        @include panel;
+
+        position: relative;
+        padding: $space-8 $space-8 $space-5;
+    }
+
+    &__logo {
+        position: absolute;
+        top: 72px;
+        left: $space-8;
+        width: 96px;
+        height: 96px;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        gap: $space-10;
+        align-items: center;
+    }
+
+    &__links {
+        margin-left: 120px;
+
+        a {
+            display: block;
+            margin-bottom: $space-2;
+        }
+    }
+
+    &__project {
+        text-align: center;
+    }
+
+    &__project-image {
+        width: 100%;
+        max-height: 150px;
+        object-fit: contain;
+    }
+
+    &__info {
+        text-align: right;
+    }
+
+    &__copyright {
+        margin-top: $space-5;
+        color: var(--muted-color);
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    @include respond(tablet) {
+        &__inner {
+            padding-top: $space-16;
+        }
+
+        &__grid {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        &__links,
+        &__info {
+            margin-left: 0;
+            text-align: center;
+        }
+
+        &__logo {
+            position: static;
+            margin: 0 auto $space-6;
+        }
+    }
+}

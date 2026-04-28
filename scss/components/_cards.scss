@@ -1,0 +1,233 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.info-card,
+.contact-card {
+    @include panel;
+
+    padding: $space-8;
+}
+
+.info-card {
+    &__text {
+        color: var(--muted-color);
+        font-size: 1.05rem;
+    }
+
+    &__text--accent {
+        background-color: var(--accent-color);
+        color: var(--accent-contrast-color);
+        padding: $space-4;
+    }
+
+    &--media {
+        @include flex-layout(flex-start, stretch, column, $space-5);
+    }
+}
+
+.media-strip {
+    @include flex-layout(flex-start, stretch, row, $space-5);
+
+    &__image {
+        width: calc(50% - #{$space-3});
+        border: 1px solid var(--border-color);
+        object-fit: cover;
+    }
+
+    @include respond(mobile) {
+        flex-direction: column;
+
+        &__image {
+            width: 100%;
+        }
+    }
+}
+
+.skill-card {
+    @include flex-layout(center, center, row, $space-10);
+
+    min-width: 100%;
+    padding: 0 $space-10;
+
+    &__visual {
+        @include flex-layout(center, center, column, $space-3);
+
+        width: 160px;
+        flex-shrink: 0;
+        text-align: center;
+    }
+
+    &__icon {
+        width: 96px;
+        height: 96px;
+    }
+
+    &__name {
+        font-weight: 700;
+    }
+
+    &__progress {
+        width: 100%;
+        max-width: 760px;
+    }
+
+    &__progress-track {
+        height: 42px;
+        background-color: var(--track-color);
+        overflow: hidden;
+    }
+
+    &__progress-bar {
+        @include flex-layout(flex-end, center, row, 0);
+
+        height: 100%;
+        padding-right: $space-3;
+        background-color: var(--accent-color);
+        color: var(--accent-contrast-color);
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    @include respond(tablet) {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0;
+    }
+}
+
+.portfolio-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 250px;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+
+    &.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    &__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: auto 0 0;
+        padding: $space-4;
+        background: rgba(0, 0, 0, 0.72);
+    }
+
+    &__title {
+        font-weight: 700;
+        margin-bottom: $space-2;
+    }
+
+    &:hover &__image {
+        transform: scale(1.08);
+    }
+
+    &--wide {
+        grid-column: span 2;
+    }
+
+    &--tall {
+        grid-row: span 2;
+    }
+
+    @include respond(tablet) {
+        &--wide,
+        &--tall {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+    }
+}
+
+.contact-card {
+    @include flex-layout(space-between, flex-start, column, $space-5);
+
+    min-height: 100%;
+
+    &__copy,
+    &__note {
+        color: var(--muted-color);
+    }
+
+    &__links {
+        @include flex-layout(flex-start, center, row, $space-4);
+
+        flex-wrap: wrap;
+    }
+
+    &--action {
+        align-items: flex-start;
+    }
+
+    @include respond(mobile) {
+        &__links {
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+}
+
+.form {
+    display: grid;
+    gap: $space-5;
+
+    &__field {
+        display: grid;
+        gap: $space-2;
+    }
+
+    &__label {
+        font-weight: 700;
+    }
+
+    &__input {
+        padding: $space-4 $space-5;
+        border: 1px solid var(--border-color);
+        background-color: var(--input-bg);
+        color: var(--text-color);
+
+        &:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+    }
+
+    &__input--area {
+        min-height: 160px;
+        resize: vertical;
+    }
+
+    &__error {
+        min-height: 18px;
+        color: $color-error;
+        font-size: 0.9rem;
+    }
+
+    &__actions {
+        @include flex-layout(flex-start, center, row, $space-4);
+
+        flex-wrap: wrap;
+    }
+
+    &__status {
+        color: var(--muted-color);
+    }
+
+    &__status.is-success {
+        color: var(--accent-color);
+    }
+
+    &__status.is-error {
+        color: $color-error;
+    }
+}

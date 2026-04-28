@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кононенко Е. С. — 3D Artist Portfolio</title>
+    <link rel="stylesheet" href="dist/css/main.css">
+</head>
+<body class="page" data-theme="dark" id="top">
+    <header class="site-header">
+        <div class="site-header__inner shell">
+            <a class="brand" href="#top" aria-label="Перейти к началу страницы">
+                <img class="brand__logo" src="images/htb_logo.png" alt="Логотип HTB">
+                <span class="brand__title">Hot To Bot</span>
+            </a>
+
+            <div class="site-header__controls">
+                <button class="button button--ghost button--small site-header__theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+                    Light
+                </button>
+                <button class="button button--ghost button--small site-header__menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                    Menu
+                </button>
+            </div>
+
+            <nav class="site-nav" id="site-nav">
+                <a class="site-nav__link" href="#about">
+                    <img class="site-nav__icon" src="images/icon_about.svg" alt="">
+                    <span>(About)</span>
+                </a>
+                <a class="site-nav__link" href="#skills">
+                    <img class="site-nav__icon" src="images/icon_skills.svg" alt="">
+                    <span>(Skills)</span>
+                </a>
+                <a class="site-nav__link" href="#portfolio">
+                    <img class="site-nav__icon" src="images/icon_portfolio.svg" alt="">
+                    <span>(Portfolio)</span>
+                </a>
+                <a class="site-nav__link" href="#contacts">
+                    <img class="site-nav__icon" src="images/icon_contacts.svg" alt="">
+                    <span>(Contacts)</span>
+                </a>
+            </nav>
+
+            <div class="site-header__meta badge">
+                Кононенко Е. С. | ФИТ-231
+            </div>
+        </div>
+    </header>
+
+    <main class="page__content">
+        <section class="hero shell js-reveal">
+            <h1 class="hero__title">СОЗДАЮ <span class="hero__title-accent">РЕАЛИСТИЧНЫЕ И СТИЛИЗОВАННЫЕ МИРЫ</span> В 3D</h1>
+        </section>
+
+        <section class="section section--about js-reveal" id="about">
+            <div class="shell about">
+                <div class="about__column">
+                    <article class="info-card">
+                        <h2 class="section-title">///About</h2>
+                        <p class="info-card__text">Специалист по Cinema 4D, ZBrush и RedShift.</p>
+                    </article>
+
+                    <article class="info-card">
+                        <h2 class="section-title">///Focus</h2>
+                        <p class="info-card__text info-card__text--accent">Я 3D-дизайнер, специализирующийся на Motion Graphics, Hard-surface modeling и Character Design. Использую ZBrush для детализированного скульпта и Cinema 4D для анимации и финализации сцен.</p>
+                    </article>
+                </div>
+
+                <article class="info-card info-card--media">
+                    <h2 class="section-title">///Achievement</h2>
+                    <p class="info-card__text">Был ведущим специалистом “Дети-Азии 2023”<br>Прошёл в финальный этап международного чемпионата ArtMasters<br>Прое#@л 3 года в вузе</p>
+                    <div class="media-strip">
+                        <img class="media-strip__image" src="images/achievement1.png" alt="Достижение Дети Азии">
+                        <img class="media-strip__image" src="images/achievement2.png" alt="Достижение ArtMasters">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section--skills js-reveal" id="skills">
+            <div class="shell">
+                <div class="section-head">
+                    <div>
+                        <div class="section-head__ghost">///SKILLS</div>
+                        <p class="section-head__copy">Процентаж изучения различных 3D пакетов.</p>
+                    </div>
+                    <div class="slider-controls">
+                        <button class="button button--ghost button--small" id="skills-prev" type="button">Prev</button>
+                        <button class="button button--ghost button--small" id="skills-next" type="button">Next</button>
+                    </div>
+                </div>
+
+                <div class="skills-slider" id="skills-slider">
+                    <div class="skills-slider__viewport">
+                        <div class="skills-slider__track">
+                            <article class="skill-card">
+                                <div class="skill-card__visual">
+                                    <img class="skill-card__icon" src="images/icon_c4d.png" alt="Иконка Cinema 4D">
+                                    <p class="skill-card__name">Cinema 4D</p>
+                                </div>
+                                <div class="skill-card__progress">
+                                    <div class="skill-card__progress-track">
+                                        <div class="skill-card__progress-bar" style="width: 81%;">
+                                            <span class="skill-card__percent">81%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="skill-card">
+                                <div class="skill-card__visual">
+                                    <img class="skill-card__icon" src="images/icon_zbrush.png" alt="Иконка ZBrush">
+                                    <p class="skill-card__name">ZBrush</p>
+                                </div>
+                                <div class="skill-card__progress">
+                                    <div class="skill-card__progress-track">
+                                        <div class="skill-card__progress-bar" style="width: 42%;">
+                                            <span class="skill-card__percent">42%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="skill-card">
+                                <div class="skill-card__visual">
+                                    <img class="skill-card__icon" src="images/icon_3dmax.png" alt="Иконка других 3D пакетов">
+                                    <p class="skill-card__name">Другие 3D пакеты</p>
+                                </div>
+                                <div class="skill-card__progress">
+                                    <div class="skill-card__progress-track">
+                                        <div class="skill-card__progress-bar" style="width: 65%;">
+                                            <span class="skill-card__percent">65%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--portfolio js-reveal" id="portfolio">
+            <div class="ticker">
+                <div class="ticker__track">
+                    <span class="ticker__item">///PORTFOLIO</span>
+                    <span class="ticker__item">///PORTFOLIO</span>
+                    <span class="ticker__item">///PORTFOLIO</span>
+                    <span class="ticker__item">///PORTFOLIO</span>
+                    <span class="ticker__item">///PORTFOLIO</span>
+                    <span class="ticker__item">///PORTFOLIO</span>
+                </div>
+            </div>
+
+            <div class="shell portfolio">
+                <p class="portfolio__status" id="portfolio-status">Подгружаю карточки из JSON...</p>
+                <div class="portfolio__grid" id="portfolio-grid"></div>
+                <a class="button button--outline portfolio__link" href="https://community42.ru/team/egor-3d-specialist">Полное портфолио</a>
+            </div>
+        </section>
+
+        <section class="section section--contacts js-reveal" id="contacts">
+            <div class="shell contacts">
+                <article class="contact-card">
+                    <h2 class="section-title">///Contacts</h2>
+                    <p class="contact-card__copy">Если нужен 3D-арт, motion или hard-surface, можно написать сразу в удобный канал.</p>
+                    <div class="contact-card__links">
+                        <a class="button button--ghost" href="mailto:hottobot.htb@gmail.com">Email</a>
+                        <a class="button button--ghost" href="https://t.me/hottobot42">Telegram</a>
+                        <a class="button button--ghost" href="https://vk.com/tigarsigar">VK</a>
+                    </div>
+                    <p class="contact-card__note">Телефон: по запросу</p>
+                </article>
+
+                <article class="contact-card contact-card--action">
+                    <h2 class="section-title">///Feedback</h2>
+                    <p class="contact-card__copy">Открой форму и отправь заявку. Состояние полей и ответ формы обновляются без перезагрузки страницы.</p>
+                    <button class="button button--outline" id="open-modal" type="button">Открыть форму</button>
+                    <p class="contact-card__note" id="inline-form-status">Обязательные поля: имя, email и сообщение.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner shell">
+            <img class="site-footer__logo" src="images/htb_logo.png" alt="Логотип HTB">
+
+            <div class="site-footer__grid">
+                <div class="site-footer__links">
+                    <a href="https://t.me/hottobot42">Телеграм</a>
+                    <a href="mailto:hottobot.htb@gmail.com">Почта</a>
+                    <a href="https://vk.com/tigarsigar">ВК</a>
+                </div>
+
+                <div class="site-footer__project">
+                    <p>Посмотрите мой последний проект:</p>
+                    <img class="site-footer__project-image" src="images/last_project.png" alt="Последний проект">
+                </div>
+
+                <div class="site-footer__info">
+                    <p>г. Кемерово</p>
+                    <a href="https://community42.ru/">Участник творческого объединения Коммьюнити</a>
+                </div>
+            </div>
+
+            <p class="site-footer__copyright">© 2025. Все права защищены</p>
+        </div>
+    </footer>
+
+    <button class="button button--ghost back-to-top" id="back-to-top" type="button" aria-label="Наверх">UP</button>
+
+    <div class="modal" id="feedback-modal" aria-hidden="true">
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+            <button class="button button--ghost button--small modal__close" id="modal-close" type="button" aria-label="Закрыть форму">×</button>
+
+            <div class="modal__header">
+                <h2 class="section-title" id="feedback-title">///Feedback</h2>
+                <p class="modal__copy">Оставь контакт и коротко опиши задачу. Ответ формы имитируется через `$.ajax()`.</p>
+            </div>
+
+            <form class="form" id="feedback-form" novalidate>
+                <label class="form__field">
+                    <span class="form__label">Имя</span>
+                    <input class="form__input" id="name" name="name" type="text" placeholder="Как к тебе обращаться">
+                    <span class="form__error" data-error-for="name"></span>
+                </label>
+
+                <label class="form__field">
+                    <span class="form__label">Email</span>
+                    <input class="form__input" id="email" name="email" type="email" placeholder="name@example.com">
+                    <span class="form__error" data-error-for="email"></span>
+                </label>
+
+                <label class="form__field">
+                    <span class="form__label">Сообщение</span>
+                    <textarea class="form__input form__input--area" id="message" name="message" placeholder="Коротко опиши проект"></textarea>
+                    <span class="form__error" data-error-for="message"></span>
+                </label>
+
+                <div class="form__actions">
+                    <button class="button button--outline" id="form-submit" type="submit">Отправить</button>
+                    <span class="form__status" id="form-status" aria-live="polite"></span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script id="portfolio-fallback" type="application/json">
+        [
+            {
+                "title": "ArtMasters",
+                "description": "Моушн с клавиатурой",
+                "image": "images/work1.png",
+                "layout": "portfolio-card--wide"
+            },
+            {
+                "title": "ЭлектроКомплект",
+                "description": "Ребрендинг и промо-графика",
+                "image": "images/work2.png"
+            },
+            {
+                "title": "ArtMasters",
+                "description": "Модель робота-паука",
+                "image": "images/work3.png",
+                "layout": "portfolio-card--tall"
+            },
+            {
+                "title": "SPVLAB",
+                "description": "Внутренности лабораторного шкафа",
+                "image": "images/work4.png"
+            },
+            {
+                "title": "Лицей 23",
+                "description": "Проект “Космос Предметов”",
+                "image": "images/work5.png",
+                "layout": "portfolio-card--wide"
+            },
+            {
+                "title": "Очки",
+                "description": "Персональный концепт-объект",
+                "image": "images/work6.png"
+            }
+        ]
+    </script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

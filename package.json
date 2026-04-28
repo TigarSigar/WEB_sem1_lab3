@@ -1,0 +1,21 @@
+{
+  "name": "lab3-portfolio-scss",
+  "version": "1.0.0",
+  "description": "Third lab: portfolio refactoring with Sass/SCSS, BEM and theme switcher",
+  "scripts": {
+    "sass:dev": "sass --watch scss/main.scss dist/css/main.css",
+    "sass:prod": "sass --no-source-map --style compressed scss/main.scss dist/css/main.css"
+  },
+  "keywords": [
+    "sass",
+    "scss",
+    "portfolio",
+    "bem"
+  ],
+  "author": "Кононенко Е. С.",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "sass": "^1.99.0"
+  }
+}

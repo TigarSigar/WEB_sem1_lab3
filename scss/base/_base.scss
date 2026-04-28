@@ -1,0 +1,65 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+:root {
+    color-scheme: dark;
+}
+
+body {
+    font-family: $font-family-base;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+    background-color: var(--page-bg);
+    color: var(--text-color);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.is-locked {
+    overflow: hidden;
+}
+
+.page__content {
+    padding-top: calc(#{$header-height} + #{$space-10});
+
+    @include respond(tablet) {
+        padding-top: $space-6;
+    }
+}
+
+.shell {
+    width: min(100% - 48px, #{$content-width});
+    margin: 0 auto;
+
+    @include respond(mobile) {
+        width: min(100% - 24px, #{$content-width});
+    }
+}
+
+.section {
+    padding: $space-16 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: $space-4;
+}
+
+.badge {
+    padding: $space-4 $space-6;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.js-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}

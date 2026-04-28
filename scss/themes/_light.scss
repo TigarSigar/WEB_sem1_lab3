@@ -1,0 +1,18 @@
+@use "../utils/variables" as *;
+
+body[data-theme="light"] {
+    color-scheme: light;
+    --page-bg: #{$color-light-bg};
+    --surface-color: #{$color-light-surface};
+    --surface-alt-color: #{$color-light-surface-alt};
+    --text-color: #{$color-text-light-theme};
+    --muted-color: #{$color-muted-light};
+    --border-color: #{$color-border-light};
+    --accent-color: #{$color-accent};
+    --accent-contrast-color: #111111;
+    --ghost-text-color: rgba(17, 17, 17, 0.08);
+    --track-color: #d3cbbe;
+    --input-bg: #f8f4ed;
+    --nav-icon-filter: brightness(0) saturate(100%) invert(0%) sepia(0%) saturate(0%) hue-rotate(175deg) brightness(102%) contrast(95%);
+    --nav-icon-active-filter: brightness(0) saturate(20%) invert(74%) sepia(74%) saturate(1385%) hue-rotate(357deg) brightness(102%) contrast(105%);
+}

@@ -1,0 +1,31 @@
+@use "variables" as *;
+
+@mixin respond($breakpoint) {
+    @if $breakpoint == desktop {
+        @media (max-width: $breakpoint-desktop) {
+            @content;
+        }
+    } @else if $breakpoint == tablet {
+        @media (max-width: $breakpoint-tablet) {
+            @content;
+        }
+    } @else if $breakpoint == mobile {
+        @media (max-width: $breakpoint-mobile) {
+            @content;
+        }
+    }
+}
+
+@mixin flex-layout($justify: center, $align: center, $direction: row, $gap: 0) {
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $justify;
+    align-items: $align;
+    gap: $gap;
+}
+
+@mixin panel {
+    background: linear-gradient(135deg, var(--surface-color) 42%, var(--surface-alt-color) 100%);
+    border: 1px solid var(--border-color);
+    box-shadow: $shadow-soft;
+}

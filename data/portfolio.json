@@ -1,0 +1,35 @@
+[
+    {
+        "title": "ArtMasters",
+        "description": "Моушн с клавиатурой",
+        "image": "images/work1.png",
+        "layout": "portfolio-card--wide"
+    },
+    {
+        "title": "ЭлектроКомплект",
+        "description": "Ребрендинг и промо-графика",
+        "image": "images/work2.png"
+    },
+    {
+        "title": "ArtMasters",
+        "description": "Модель робота-паука",
+        "image": "images/work3.png",
+        "layout": "portfolio-card--tall"
+    },
+    {
+        "title": "SPVLAB",
+        "description": "Внутренности лабораторного шкафа",
+        "image": "images/work4.png"
+    },
+    {
+        "title": "Лицей 23",
+        "description": "Проект “Космос Предметов”",
+        "image": "images/work5.png",
+        "layout": "portfolio-card--wide"
+    },
+    {
+        "title": "Очки",
+        "description": "Персональный концепт-объект",
+        "image": "images/work6.png"
+    }
+]

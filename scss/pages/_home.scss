@@ -1,0 +1,146 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.hero {
+    padding: $space-16 0 $space-12;
+
+    &__title {
+        font-size: clamp(2.3rem, 6vw, 5rem);
+        line-height: 1.02;
+        text-align: center;
+    }
+
+    &__title-accent {
+        color: var(--accent-color);
+    }
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-10;
+
+    &__column {
+        @include flex-layout(flex-start, stretch, column, $space-10);
+    }
+
+    @include respond(tablet) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.section-head {
+    @include flex-layout(space-between, flex-end, row, $space-5);
+
+    &__ghost {
+        font-size: clamp(4rem, 10vw, 10rem);
+        line-height: 0.9;
+        color: var(--ghost-text-color);
+        margin-bottom: -26px;
+    }
+
+    &__copy {
+        color: var(--muted-color);
+    }
+
+    @include respond(tablet) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.slider-controls {
+    @include flex-layout(flex-end, center, row, $space-3);
+}
+
+.skills-slider {
+    overflow: hidden;
+    margin-top: $space-8;
+
+    &__viewport {
+        overflow: hidden;
+    }
+
+    &__track {
+        @include flex-layout(flex-start, stretch, row, 0);
+
+        transition: transform 0.45s ease;
+    }
+}
+
+.ticker {
+    overflow: hidden;
+    background-color: var(--accent-color);
+
+    &__track {
+        @include flex-layout(flex-start, center, row, $space-8);
+
+        width: max-content;
+        min-width: 200%;
+        color: var(--accent-contrast-color);
+        font-size: clamp(2.4rem, 5vw, 5rem);
+        font-weight: 900;
+        white-space: nowrap;
+        animation: ticker-scroll 18s linear infinite;
+    }
+
+    &__item {
+        padding: $space-6 0;
+    }
+}
+
+@keyframes ticker-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.portfolio {
+    &__status {
+        color: var(--muted-color);
+        margin: $space-8 0 $space-5;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 250px;
+        gap: $space-4;
+    }
+
+    &__link {
+        margin-top: $space-8;
+    }
+
+    @include respond(desktop) {
+        &__grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @include respond(tablet) {
+        &__grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @include respond(mobile) {
+        &__grid {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+.contacts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-8;
+
+    @include respond(tablet) {
+        grid-template-columns: 1fr;
+    }
+}

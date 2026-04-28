@@ -1,0 +1,43 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.button {
+    @include flex-layout(center, center, row, $space-2);
+
+    min-height: 52px;
+    padding: $space-3 $space-6;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    background-color: transparent;
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--accent-color);
+        border-color: var(--accent-color);
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: wait;
+    }
+
+    &--small {
+        min-height: 44px;
+        padding: $space-2 $space-5;
+    }
+
+    &--ghost {
+        background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    &--outline {
+        color: var(--accent-color);
+        border-color: var(--accent-color);
+    }
+}

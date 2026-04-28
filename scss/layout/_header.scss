@@ -1,0 +1,152 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.site-header {
+    position: fixed;
+    inset: $space-6 0 auto;
+    z-index: 1200;
+
+    &__inner {
+        @include panel;
+        @include flex-layout(space-between, center, row, $space-6);
+
+        min-height: $header-height;
+        padding: 0 $space-10;
+    }
+
+    &__controls {
+        @include flex-layout(flex-end, center, row, $space-3);
+
+        margin-left: auto;
+    }
+
+    &__menu-toggle {
+        display: none;
+    }
+
+    &__theme-toggle {
+        min-width: 88px;
+    }
+
+    @include respond(tablet) {
+        position: static;
+        padding-top: $space-4;
+
+        &__inner {
+            flex-wrap: wrap;
+            min-height: auto;
+            padding: $space-5;
+        }
+
+        &__controls {
+            order: 2;
+            margin-left: 0;
+        }
+
+        &__menu-toggle {
+            display: inline-flex;
+        }
+
+        &__meta {
+            width: 100%;
+            text-align: center;
+        }
+    }
+}
+
+.brand {
+    @include flex-layout(flex-start, center, row, $space-5);
+
+    min-width: 0;
+
+    &__logo {
+        width: 96px;
+        height: 96px;
+    }
+
+    &__title {
+        font-size: clamp(2rem, 2.2vw, 3rem);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    @include respond(tablet) {
+        &__logo {
+            width: 64px;
+            height: 64px;
+        }
+
+        &__title {
+            font-size: 1.8rem;
+        }
+    }
+}
+
+.site-nav {
+    @include flex-layout(center, center, row, $space-10);
+
+    &__link {
+        @include flex-layout(center, center, row, $space-3);
+
+        position: relative;
+        font-weight: 700;
+        transition: color 0.25s ease;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 -42px;
+            height: 3px;
+            background-color: var(--accent-color);
+            transform: scaleX(0);
+            transition: transform 0.25s ease;
+        }
+
+        &:hover,
+        &.is-active {
+            color: var(--accent-color);
+        }
+
+        &:hover::after,
+        &.is-active::after {
+            transform: scaleX(1);
+        }
+    }
+
+    &__icon {
+        width: 32px;
+        height: 32px;
+        filter: var(--nav-icon-filter);
+        transition: transform 0.35s ease, filter 0.25s ease;
+    }
+
+    &__link:hover &__icon,
+    &__link.is-active &__icon {
+        transform: rotate(90deg);
+        filter: var(--nav-icon-active-filter);
+    }
+
+    @include respond(tablet) {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        &__link {
+            justify-content: center;
+            padding: $space-4 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+            &::after {
+                display: none;
+            }
+        }
+    }
+
+    @include respond(mobile) {
+        &__icon {
+            display: none;
+        }
+    }
+}
